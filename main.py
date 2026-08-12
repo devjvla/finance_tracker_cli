@@ -1,16 +1,16 @@
-import pandas as pd;
-import csv
-from datetime import datetime
+import finance_csv
+import data_entry
 
-class CSV:
-    CSV_FILE = "finance_data.csv"
+def main():
+    finance_csv.CSV.initialize_csv()
+    create_entry()
 
-    @classmethod
-    def initialize_csv(self):
-        try:
-            pd.read_csv(self.CSV_FILE)
-        except FileNotFoundError:
-            df = pd.DataFrame(columns=["date", "amount", "category", "description"])
-            df.to_csv(self.CSV_FILE, index=False)
+def create_entry():
+    date        = data_entry.get_date("Enter the date (DD-MM-YYYY) or press Enter to use the date today: ", allow_default=True)
+    amount      = data_entry.get_amount()
+    category    = data_entry.get_category()
+    description = data_entry.get_description()
 
-CSV.initialize_csv()
+    finance_csv.CSV.create_entry(date, amount, category, description)
+
+main();
